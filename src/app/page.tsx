@@ -13,6 +13,8 @@ import {
   Users,
   Trophy,
   Send,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
@@ -42,12 +44,20 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 const NAV_IDS = NAV_LINKS.map((l) => l.id);
+const THEME_STORAGE_KEY = "portfolio-theme";
+
+type Theme = "light" | "dark";
+
+function applyTheme(theme: Theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.documentElement.classList.toggle("light", theme === "light");
+}
 
 const TYPED_ROLES = [
+  "AI/ML Developer",
+  "RAG Developer",
   "Frontend Developer",
-  "Mobile App Builder",
   "MERN Stack Engineer",
-  "Flutter Developer",
 ];
 
 const PROJECT_TECH_STACK = Array.from(
@@ -121,8 +131,10 @@ function useTypewriter(
     if (!deleting && text === current) {
       timeout = setTimeout(() => setDeleting(true), pause);
     } else if (deleting && text === "") {
-      setDeleting(false);
-      setWordIndex((i) => (i + 1) % words.length);
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setWordIndex((i) => (i + 1) % words.length);
+      }, 0);
     } else {
       const next = deleting
         ? current.slice(0, text.length - 1)
@@ -242,14 +254,53 @@ function Nav() {
   const active = useActiveSection(NAV_IDS);
 
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const hasSavedTheme = savedTheme === "light" || savedTheme === "dark";
+    const initialTheme: Theme = hasSavedTheme
+      ? savedTheme
+      : preference.matches
+        ? "dark"
+        : "light";
+
+    applyTheme(initialTheme);
+
+    if (hasSavedTheme) return;
+
+    const onPreferenceChange = (event: MediaQueryListEvent) => {
+      if (window.localStorage.getItem(THEME_STORAGE_KEY)) return;
+      applyTheme(event.matches ? "dark" : "light");
+    };
+
+    preference.addEventListener("change", onPreferenceChange);
+    return () => preference.removeEventListener("change", onPreferenceChange);
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const currentTheme: Theme =
+      root.classList.contains("dark") ||
+      (!root.classList.contains("light") &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ? "dark"
+        : "light";
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    applyTheme(nextTheme);
+  };
+
   const go = (id: string) => {
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    document.getElementById(id)?.scrollIntoView({ behavior });
   };
 
   return (
@@ -261,12 +312,18 @@ function Nav() {
           : "bg-transparent"
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+      >
         <a
           href="#top"
           onClick={(e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth";
+            window.scrollTo({ top: 0, behavior });
           }}
           className="font-display text-lg font-semibold tracking-tight text-(--paper)"
         >
@@ -278,6 +335,7 @@ function Nav() {
             <button
               key={link.id}
               onClick={() => go(link.id)}
+              aria-current={active === link.id ? "location" : undefined}
               className={cn(
                 "font-code text-xs uppercase tracking-widest transition-colors",
                 active === link.id
@@ -296,6 +354,16 @@ function Nav() {
           >
             Let&apos;s Talk
           </a>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-(--paper)/15 text-(--paper) transition-colors hover:bg-(--paper)/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ember)/50"
+          >
+            <Moon className="h-4 w-4 dark:hidden" aria-hidden="true" />
+            <Sun className="hidden h-4 w-4 dark:block" aria-hidden="true" />
+          </button>
         </div>
 
         <button
@@ -315,11 +383,21 @@ function Nav() {
               <button
                 key={link.id}
                 onClick={() => go(link.id)}
+                aria-current={active === link.id ? "location" : undefined}
                 className="text-left font-code text-sm uppercase tracking-widest text-(--paper-dim)"
               >
                 {link.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex min-h-11 items-center gap-2 text-left text-sm text-(--paper-dim) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ember)/50"
+            >
+              <Moon className="h-4 w-4 dark:hidden" aria-hidden="true" />
+              <Sun className="hidden h-4 w-4 dark:block" aria-hidden="true" />
+              Toggle color theme
+            </button>
           </div>
         </div>
       )}
@@ -341,14 +419,6 @@ function Hero() {
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-(--paper)/15 bg-(--paper)/4 px-4 py-1.5 font-code text-xs uppercase tracking-widest text-(--paper-dim)">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--ember) opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-(--ember)" />
-            </span>
-            Open to Opportunities
-          </div>
-
           <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-(--paper) sm:text-6xl lg:text-7xl">
             Abhisar Sharma
           </h1>
@@ -455,8 +525,8 @@ function About() {
           title="Building systems, not just screens."
         />
 
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal className="space-y-5 text-[15px] leading-relaxed text-(--paper-dim) sm:text-base">
+        <div className="max-w-3xl">
+          <Reveal className="max-w-2xl space-y-5 text-[15px] leading-relaxed text-(--paper-dim) sm:text-base">
             <p>
               I&apos;m a Computer Science &amp; Information Technology
               student, currently in my 5th semester at{" "}
@@ -497,43 +567,6 @@ function About() {
                   {label}
                 </span>
               ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <div className="overflow-hidden rounded-2xl border border-(--paper)/10 bg-(--ink-raised)">
-              <div className="flex items-center gap-2 border-b border-(--paper)/10 px-5 py-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-(--paper)/30" />
-                <span className="h-2.5 w-2.5 rounded-full bg-(--paper)/20" />
-                <span className="h-2.5 w-2.5 rounded-full bg-(--paper)/10" />
-                <span className="ml-2 font-code text-[11px] text-(--paper-faint)">
-                  about.sh
-                </span>
-              </div>
-              <div className="space-y-3 p-6 font-code text-[13px] leading-loose text-(--paper-dim)">
-                <div>
-                  <span className="text-(--ember)">$</span> whoami
-                </div>
-                <div className="pl-4 text-(--paper)">Abhisar Sharma</div>
-                <div>
-                  <span className="text-(--ember)">$</span> cat
-                  education.txt
-                </div>
-                <div className="pl-4 text-(--paper)">
-                  BTech CSIT · SUAS Indore · Sem 5 · 8 CGPA
-                </div>
-                <div>
-                  <span className="text-(--ember)">$</span> cat
-                  focus.txt
-                </div>
-                <div className="pl-4 text-(--paper)">
-                  MERN Stack · Flutter · Systems Logic
-                </div>
-                <div>
-                  <span className="text-(--ember)">$</span>{" "}
-                  <span className="caret inline-block h-4 w-1.75 bg-(--ember)" />
-                </div>
-              </div>
             </div>
           </Reveal>
         </div>
@@ -802,7 +835,7 @@ function Contact() {
                 <input
                   id="name"
                   required
-                  className="w-full rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember)"
+                  className="w-full rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember) focus-visible:ring-2 focus-visible:ring-(--ember)/50"
                   placeholder="Your name"
                 />
               </div>
@@ -817,7 +850,7 @@ function Contact() {
                   id="email"
                   type="email"
                   required
-                  className="w-full rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember)"
+                  className="w-full rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember) focus-visible:ring-2 focus-visible:ring-(--ember)/50"
                   placeholder="you@example.com"
                 />
               </div>
@@ -832,7 +865,7 @@ function Contact() {
                   id="message"
                   required
                   rows={4}
-                  className="w-full resize-none rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember)"
+                  className="w-full resize-none rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember) focus-visible:ring-2 focus-visible:ring-(--ember)/50"
                   placeholder="What are you building?"
                 />
               </div>
@@ -903,13 +936,13 @@ export default function Portfolio() {
   return (
     <>
       <a
-        href="#top"
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-(--ember) focus:px-4 focus:py-2 focus:font-code focus:text-sm focus:text-(--ink)"
       >
         Skip to content
       </a>
       <Nav />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />

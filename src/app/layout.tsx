@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
+import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-});
 
 const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-display",
   weight: ["400", "500", "600", "700"],
 });
 
@@ -33,8 +27,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`${manrope.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <Script id="theme-preference" strategy="beforeInteractive">
+          {`(() => {
+            const key = "portfolio-theme";
+            const saved = localStorage.getItem(key);
+            const theme = saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+            document.documentElement.classList.toggle("dark", theme === "dark");
+            document.documentElement.classList.toggle("light", theme === "light");
+          })();`}
+        </Script>
+      </head>
       <body className="bg-(--ink) font-ui text-(--paper) antialiased">
         {children}
       </body>

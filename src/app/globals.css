@@ -1,41 +1,112 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
-/* ---------------------------------------------------------------
-   Design tokens — "ink & ember" editorial-technical theme.
-   Referenced throughout via Tailwind arbitrary values, e.g.
-   bg-[var(--ink)], text-[var(--ember)]. No tailwind.config.ts
-   edits required.
----------------------------------------------------------------- */
-/**
- * Strict 60-30-10 palette. Exactly three hues, no white as the
- * dominant color, everything else is an opacity/lightness step of
- * one of these three — not a new color.
- *
- *   60% DOMINANT   --ink    warm near-black — page background, the
- *                            surface everything else sits on
- *   30% SECONDARY  --paper  warm off-white (not pure #fff) — body
- *                            text, card fills, borders
- *   10% ACCENT     --ember  burnt orange — reserved for the small set
- *                            of true accent moments: primary CTA,
- *                            active nav state, section eyebrows,
- *                            key stat numbers. Not a hover default.
- */
+/* Light-first neutral palette with an ember accent. */
 :root {
-  --ink: #0c0a08;
-  --ink-raised: #151210;   /* --ink, one step lighter */
-  --paper: #f4efe4;
-  --paper-dim: #a39a8a;    /* --paper, dimmed for secondary text */
-  --paper-faint: #6b6459;  /* --paper, dimmed further for tertiary text */
-  --ember: #e8672c;
+  color-scheme: light;
+  --ink: #f7f6f2;
+  --ink-raised: #ffffff;
+  --paper: #211f1b;
+  --paper-dim: #55524d;
+  --paper-faint: #6b665f;
+  --ember: #8c3514;
+  --border-color: rgba(33, 31, 27, 0.14);
+
+  --background: 40 20% 98%;
+  --foreground: 24 10% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 24 10% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 24 10% 12%;
+  --primary: 18 74% 31%;
+  --primary-foreground: 40 20% 98%;
+  --secondary: 36 15% 92%;
+  --secondary-foreground: 24 10% 18%;
+  --muted: 40 16% 94%;
+  --muted-foreground: 24 8% 36%;
+  --accent: 36 15% 92%;
+  --accent-foreground: 24 10% 18%;
+  --destructive: 0 70% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 24 9% 85%;
+  --input: 24 9% 82%;
+  --ring: 18 74% 31%;
+  --radius: 0.5rem;
 }
 
-* {
-  border-color: rgba(244, 239, 228, 0.1);
+.dark {
+  color-scheme: dark;
+  --ink: #12110f;
+  --ink-raised: #1d1b18;
+  --paper: #f4f1ea;
+  --paper-dim: #c0b9ac;
+  --paper-faint: #9d9589;
+  --ember: #f0783c;
+  --border-color: rgba(244, 241, 234, 0.12);
+
+  --background: 24 10% 7%;
+  --foreground: 40 20% 93%;
+  --card: 24 10% 10%;
+  --card-foreground: 40 20% 93%;
+  --popover: 24 10% 10%;
+  --popover-foreground: 40 20% 93%;
+  --primary: 18 82% 55%;
+  --primary-foreground: 24 10% 8%;
+  --secondary: 24 8% 18%;
+  --secondary-foreground: 40 20% 93%;
+  --muted: 24 8% 18%;
+  --muted-foreground: 36 10% 70%;
+  --accent: 24 8% 18%;
+  --accent-foreground: 40 20% 93%;
+  --destructive: 0 62% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 24 8% 22%;
+  --input: 24 8% 24%;
+  --ring: 18 82% 55%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    color-scheme: dark;
+    --ink: #12110f;
+    --ink-raised: #1d1b18;
+    --paper: #f4f1ea;
+    --paper-dim: #c0b9ac;
+    --paper-faint: #9d9589;
+    --ember: #f0783c;
+    --border-color: rgba(244, 241, 234, 0.12);
+
+    --background: 24 10% 7%;
+    --foreground: 40 20% 93%;
+    --card: 24 10% 10%;
+    --card-foreground: 40 20% 93%;
+    --popover: 24 10% 10%;
+    --popover-foreground: 40 20% 93%;
+    --primary: 18 82% 55%;
+    --primary-foreground: 24 10% 8%;
+    --secondary: 24 8% 18%;
+    --secondary-foreground: 40 20% 93%;
+    --muted: 24 8% 18%;
+    --muted-foreground: 36 10% 70%;
+    --accent: 24 8% 18%;
+    --accent-foreground: 40 20% 93%;
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 8% 22%;
+    --input: 24 8% 24%;
+    --ring: 18 82% 55%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border-color);
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -44,10 +115,10 @@ body {
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-display), Georgia, "Times New Roman", serif;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   }
   .font-ui {
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   }
   .font-code {
     font-family: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
