@@ -32,8 +32,10 @@ export function useTypingEffect(
           deletingSpeed
         );
       } else {
-        setIsDeleting(false);
-        setWordIndex((prev) => (prev + 1) % words.length);
+        timeout = setTimeout(() => {
+          setIsDeleting(false);
+          setWordIndex((prev) => (prev + 1) % words.length);
+        }, 0);
       }
     }
 

@@ -6,8 +6,6 @@ import {
   X,
   ArrowDown,
   ArrowUpRight,
-  Github,
-  Linkedin,
   Mail,
   MapPin,
   GraduationCap,
@@ -21,6 +19,7 @@ import {
   Award,
   Send,
 } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -119,13 +118,13 @@ const CONTACT_LINKS = [
     href: "mailto:abhisarsharma2006@gmail.com",
   },
   {
-    icon: Linkedin,
+    icon: LinkedInIcon,
     label: "LinkedIn",
     value: "Abhisar Sharma",
     href: "https://www.linkedin.com/in/abhisar-sharma-670107321/",
   },
   {
-    icon: Github,
+    icon: GitHubIcon,
     label: "GitHub",
     value: "Abhisar-else",
     href: "https://github.com/Abhisar-else",
@@ -153,8 +152,10 @@ function useTypewriter(
     if (!deleting && text === current) {
       timeout = setTimeout(() => setDeleting(true), pause);
     } else if (deleting && text === "") {
-      setDeleting(false);
-      setWordIndex((i) => (i + 1) % words.length);
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setWordIndex((i) => (i + 1) % words.length);
+      }, 0);
     } else {
       const next = deleting
         ? current.slice(0, text.length - 1)
