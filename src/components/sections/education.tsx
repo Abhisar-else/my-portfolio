@@ -32,7 +32,7 @@ export function Education() {
                 <div className="text-sm font-bold uppercase tracking-widest text-muted-foreground">2024 — 2028 (Expected)</div>
                 
                 <p className="text-muted-foreground text-lg">
-                  Computer Science & Information Technology • IV Semester
+                  Computer Science & Information Technology • V Semester
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">

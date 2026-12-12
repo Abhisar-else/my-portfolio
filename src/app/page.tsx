@@ -12,11 +12,6 @@ import {
   Briefcase,
   Users,
   Trophy,
-  Factory,
-  Smartphone,
-  Cpu,
-  Layers,
-  Award,
   Send,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
@@ -55,30 +50,9 @@ const TYPED_ROLES = [
   "Flutter Developer",
 ];
 
-const SKILL_GROUPS = [
-  {
-    title: "Frontend & Mobile",
-    icon: Smartphone,
-    items: ["Flutter", "MERN Stack", "React", "Bootstrap", "HTML/CSS/JS"],
-  },
-  {
-    title: "Backend & Core",
-    icon: Cpu,
-    items: ["Java", "Python", "C# / .NET", "ASP.NET Core MVC", "Node.js"],
-  },
-  {
-    title: "Tools & Frameworks",
-    icon: Layers,
-    items: ["Git & GitHub", "Firebase", "NLTK", "WEKA", "Scilab"],
-  },
-];
-
-const CERTIFICATIONS = [
-  { title: "Python for Data Science", org: "Infosys Springboard · Coursera" },
-  { title: "Cybersecurity & AI", org: "IBM · Coursera" },
-  { title: "KNIME Data Literacy", org: "Low-Code / No-Code Analytics" },
-  { title: "The Global FinTech Ecosystem", org: "Professional Certification" },
-];
+const PROJECT_TECH_STACK = Array.from(
+  new Set(projects.flatMap((project) => project.tech))
+);
 
 const EXPERIENCE = [
   {
@@ -102,11 +76,6 @@ const ACHIEVEMENTS = [
     title: "Smart India Hackathon 2025",
     desc: "3rd Runner-Up in the internal institutional round, competing with a real-world problem-statement solution.",
     icon: Trophy,
-  },
-  {
-    title: "Industrial Visit — Webvillee Technology",
-    desc: "Gained first-hand insight into professional agile workflows and production software deployment pipelines.",
-    icon: Factory,
   },
 ];
 
@@ -152,10 +121,8 @@ function useTypewriter(
     if (!deleting && text === current) {
       timeout = setTimeout(() => setDeleting(true), pause);
     } else if (deleting && text === "") {
-      timeout = setTimeout(() => {
-        setDeleting(false);
-        setWordIndex((i) => (i + 1) % words.length);
-      }, 0);
+      setDeleting(false);
+      setWordIndex((i) => (i + 1) % words.length);
     } else {
       const next = deleting
         ? current.slice(0, text.length - 1)
@@ -393,7 +360,7 @@ function Hero() {
 
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[var(--paper-dim)] sm:text-base">
             BTech Computer Science &amp; IT student at Symbiosis University of
-            Applied Sciences, Indore — 4th semester, ~7.6 CGPA. I build
+            Applied Sciences, Indore — 5th semester, 8 CGPA. I build
             full-stack web architectures and mobile-first apps, and I&apos;m
             drawn to the interactive system logic underneath both.
           </p>
@@ -442,9 +409,9 @@ function Hero() {
 
             <div className="grid grid-cols-3 gap-3 text-center">
               {[
-                ["4th", "Semester"],
-                ["7.6", "CGPA"],
-                ["5", "Projects"],
+                ["5th", "Semester"],
+                ["8", "CGPA"],
+                [String(projects.length), "Projects"],
               ].map(([n, l]) => (
                 <div
                   key={l}
@@ -461,7 +428,7 @@ function Hero() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {["Flutter", "React", "Node.js", "C#", "Firebase"].map((t) => (
+              {["AI", "ML", "RAG"].map((t) => (
                 <Badge key={t} variant="outline">
                   {t}
                 </Badge>
@@ -492,11 +459,11 @@ function About() {
           <Reveal className="space-y-5 text-[15px] leading-relaxed text-[var(--paper-dim)] sm:text-base">
             <p>
               I&apos;m a Computer Science &amp; Information Technology
-              student, currently in my 4th semester at{" "}
+              student, currently in my 5th semester at{" "}
               <span className="text-[var(--paper)]">
                 Symbiosis University of Applied Sciences
               </span>
-              , Indore, holding a ~7.6 CGPA/SGPA average.
+              , Indore, holding an 8 CGPA/SGPA average.
             </p>
             <p>
               My focus sits at the intersection of full-stack web
@@ -553,7 +520,7 @@ function About() {
                   education.txt
                 </div>
                 <div className="pl-4 text-[var(--paper)]">
-                  BTech CSIT · SUAS Indore · Sem 4 · 7.6 CGPA
+                  BTech CSIT · SUAS Indore · Sem 5 · 8 CGPA
                 </div>
                 <div>
                   <span className="text-[var(--ember)]">$</span> cat
@@ -576,7 +543,7 @@ function About() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Skills & Certifications                                             */
+/* Skills                                                              */
 /* ------------------------------------------------------------------ */
 
 function Skills() {
@@ -588,56 +555,25 @@ function Skills() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           index="02"
-          label="Skills & Certifications"
+          label="Skills"
           title="The stack I build with."
-          description="Technologies I reach for daily, and the courses that filled in the gaps."
+          description="Technologies I reach for daily."
         />
 
-         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group, i) => (
-            <Reveal key={group.title} delay={i * 90}>
-              <Card className="h-full transition-colors hover:border-[var(--paper)]/25">
-                <CardHeader>
-                  <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--ember)]/10">
-                    <group.icon className="h-5 w-5 text-[var(--ember)]" />
-                  </div>
-                  <CardTitle>{group.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <Badge key={item} variant="outline">
-                      {item}
-                    </Badge>
-                  ))}
-                </CardContent>
-              </Card>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={270} className="mt-6">
-          <Card>
+        <Reveal>
+          <Card className="transition-colors hover:border-[var(--paper)]/25">
             <CardHeader>
-              <CardTitle className="text-base">Certifications</CardTitle>
-              <CardDescription>Verified coursework, in brief.</CardDescription>
+              <CardTitle>Technologies across my projects</CardTitle>
+              <CardDescription>
+                Stacks and tools used across {projects.length} projects.
+              </CardDescription>
             </CardHeader>
-            <CardContent>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {CERTIFICATIONS.map((cert) => (
-                  <div
-                    key={cert.title}
-                    className="rounded-lg border border-[var(--paper)]/10 p-4"
-                  >
-                    <Award className="mb-2 h-4 w-4 text-[var(--paper-dim)]" />
-                    <div className="font-ui text-sm font-medium text-[var(--paper)]">
-                      {cert.title}
-                    </div>
-                    <div className="mt-1 font-code text-xs text-[var(--paper-faint)]">
-                      {cert.org}
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <CardContent className="flex flex-wrap gap-2">
+              {PROJECT_TECH_STACK.map((technology) => (
+                <Badge key={technology} variant="outline">
+                  {technology}
+                </Badge>
+              ))}
             </CardContent>
           </Card>
         </Reveal>
@@ -737,7 +673,7 @@ function Projects() {
           index="04"
           label="Projects"
           title="Selected work."
-          description="Five builds spanning mobile, web, data, and hardware — each solving a real problem end to end."
+          description={`${projects.length} builds — led by AI and machine-learning work, backed by full-stack, mobile, and hardware projects.`}
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -755,6 +691,11 @@ function Projects() {
                   <p className="flex-1 text-sm leading-relaxed text-[var(--paper-dim)]">
                     {project.description}
                   </p>
+                  {project.credit && (
+                    <p className="mt-4 border-l border-[var(--paper)]/15 pl-3 text-xs leading-relaxed text-[var(--paper-dim)]">
+                      {project.credit}
+                    </p>
+                  )}
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.tech.map((t) => (
                       <Badge key={t} variant="outline">

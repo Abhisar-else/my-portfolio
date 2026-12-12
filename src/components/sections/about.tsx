@@ -23,7 +23,7 @@ export function About() {
           <div className="space-y-6 text-lg text-muted-foreground fade-in-left">
             <p>
               I&apos;m <strong className="text-foreground">Abhisar Sharma</strong>, a BTech Computer Science &amp; Information Technology student at{" "}
-              <strong className="text-foreground">Symbiosis University of Applied Sciences</strong>, Indore (IV semester).
+              <strong className="text-foreground">Symbiosis University of Applied Sciences</strong>, Indore (V semester).
               I am an aspiring <strong className="text-foreground">Data Scientist</strong> with professional experience working as a 
               <strong className="text-foreground"> MERN Stack Developer</strong>.
             </p>
