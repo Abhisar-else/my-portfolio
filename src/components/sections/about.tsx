@@ -14,7 +14,7 @@ export function About() {
         <div className="flex flex-col items-center text-center mb-16 fade-in-up">
           <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5">About Me</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl gradient-text">Know Who I Am</h2>
-          <p className="mt-4 text-muted-foreground max-w-[700px]">
+          <p className="mt-4 text-muted-foreground max-w-175">
             A passionate developer building impactful digital experiences
           </p>
         </div>
@@ -90,8 +90,8 @@ export function About() {
             </div>
 
             {/* Subtle corner decorations */}
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-primary/5 to-transparent pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-secondary/5 to-transparent pointer-events-none" />
+            <div className="absolute top-0 right-0 w-24 h-24 bg-linear-to-bl from-primary/5 to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-linear-to-tr from-secondary/5 to-transparent pointer-events-none" />
           </div>
         </div>
       </div>

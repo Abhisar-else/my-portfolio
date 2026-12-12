@@ -43,7 +43,7 @@ export function Navbar() {
       <div className="container flex items-center justify-between">
         {/* Logo / Brand */}
         <Link href="#hero" className="flex items-center gap-2 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary text-xs font-bold text-primary-foreground group-hover:shadow-[0_0_15px_hsl(263,70%,50%,0.4)] transition-all duration-300">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-primary to-secondary text-xs font-bold text-primary-foreground group-hover:shadow-[0_0_15px_hsl(263,70%,50%,0.4)] transition-all duration-300">
             AS
           </div>
           <span className="font-bold text-lg hidden sm:inline-block group-hover:text-primary transition-colors">
@@ -60,7 +60,7 @@ export function Navbar() {
               className="relative text-sm font-medium transition-colors hover:text-primary group"
             >
               {item.label}
-              <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-gradient-to-r from-primary to-secondary transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-linear-to-r from-primary to-secondary transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
           <Button asChild variant="default" size="sm" className="neon-glow group">

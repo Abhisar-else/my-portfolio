@@ -43,13 +43,13 @@ export function Contact() {
   return (
     <section id="contact" className="py-24 relative">
       {/* Section glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-125 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
 
       <div className="container">
         <div className="flex flex-col items-center text-center mb-16 fade-in-up">
           <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5">Get in Touch</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl gradient-text">Let&apos;s Work Together</h2>
-          <p className="mt-4 text-muted-foreground max-w-[700px]">
+          <p className="mt-4 text-muted-foreground max-w-175">
             Open to internships, partnership opportunities, and collaborations
           </p>
         </div>
@@ -74,7 +74,7 @@ export function Contact() {
                   rel={link.external ? "noopener noreferrer" : undefined}
                   className={`flex items-center gap-4 p-4 rounded-xl border border-primary/10 bg-muted/30 hover:bg-primary/5 hover:border-primary/30 transition-all duration-300 group neon-border fade-in-up delay-${(i + 1) * 100}`}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-primary/10 to-secondary/10 text-primary group-hover:scale-110 group-hover:shadow-[0_0_15px_hsl(263,70%,50%,0.3)] transition-all duration-300">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-primary/10 to-secondary/10 text-primary group-hover:scale-110 group-hover:shadow-[0_0_15px_hsl(263,70%,50%,0.3)] transition-all duration-300">
                     {link.icon}
                   </div>
                   <div className="flex-1">
@@ -89,7 +89,7 @@ export function Contact() {
 
           <Card className="border border-primary/10 shadow-2xl bg-muted/20 backdrop-blur-xl neon-glow-hover overflow-hidden relative fade-in-right">
             {/* Gradient accent line */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary" />
+            <div className="absolute top-0 left-0 right-0 h-0.5 bg-linear-to-r from-primary via-secondary to-primary" />
 
             <CardContent className="p-8 md:p-10 relative z-10">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -118,7 +118,7 @@ export function Contact() {
                     id="message" 
                     placeholder="Tell me about your project or opportunity..." 
                     required 
-                    className="min-h-[150px] bg-background/50 border-primary/10 focus:border-primary/40 focus:ring-primary/20 resize-none transition-colors" 
+                    className="min-h-37.5 bg-background/50 border-primary/10 focus:border-primary/40 focus:ring-primary/20 resize-none transition-colors"
                   />
                 </div>
                 <Button type="submit" className="w-full h-12 text-lg font-bold group neon-glow">

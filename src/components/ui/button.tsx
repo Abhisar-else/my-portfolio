@@ -5,17 +5,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium font-ui transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ink)] focus-visible:ring-[var(--ember)] disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium font-ui transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--ink) focus-visible:ring-(--ember) disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-[var(--ember)] text-[var(--ink)] hover:bg-[var(--ember)]/90",
+        default: "bg-(--ember) text-(--ink) hover:bg-(--ember)/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-[var(--paper)]/20 text-[var(--paper)] hover:border-[var(--ember)]/60 hover:text-[var(--ember)]",
-        secondary: "bg-[var(--paper)]/10 text-[var(--paper)] hover:bg-[var(--paper)]/20",
-        ghost: "text-[var(--paper)] hover:bg-[var(--paper)]/10 hover:text-[var(--ember)]",
-        link: "text-[var(--ember)] underline-offset-4 hover:underline",
+          "border border-(--paper)/20 text-(--paper) hover:border-(--ember)/60 hover:text-(--ember)",
+        secondary: "bg-(--paper)/10 text-(--paper) hover:bg-(--paper)/20",
+        ghost: "text-(--paper) hover:bg-(--paper)/10 hover:text-(--ember)",
+        link: "text-(--ember) underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 px-6 py-2.5",

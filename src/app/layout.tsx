@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[var(--ink)] font-ui text-[var(--paper)] antialiased">
+      <body className="bg-(--ink) font-ui text-(--paper) antialiased">
         {children}
       </body>
     </html>

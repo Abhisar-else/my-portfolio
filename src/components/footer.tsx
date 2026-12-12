@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-primary/10 py-12 bg-muted/20 relative">
       {/* Top glow line */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-75 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent" />
 
       <div className="container flex flex-col md:flex-row justify-between items-center gap-6">
         <p className="text-muted-foreground text-sm flex items-center gap-1">

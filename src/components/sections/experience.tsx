@@ -32,19 +32,19 @@ export function Experience() {
         <div className="flex flex-col items-center text-center mb-16 fade-in-up">
           <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5">Career</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl gradient-text">Experience</h2>
-          <p className="mt-4 text-muted-foreground max-w-[700px]">
+          <p className="mt-4 text-muted-foreground max-w-175">
             Professional journey and learning experiences
           </p>
         </div>
 
         <div className="relative max-w-4xl mx-auto pl-8 space-y-12">
           {/* Glowing timeline line */}
-          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-secondary/30 to-primary/10" />
+          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary/50 via-secondary/30 to-primary/10" />
 
           {experiences.map((exp, index) => (
             <div key={index} className={`relative fade-in-left delay-${(index + 1) * 200}`}>
               {/* Timeline dot with glow */}
-              <div className="absolute -left-[33px] top-1.5">
+              <div className="absolute -left-8.25 top-1.5">
                 <div className="h-4 w-4 rounded-full bg-primary border-4 border-background shadow-[0_0_12px_hsl(263,70%,50%,0.5)]" />
               </div>
               

@@ -8,19 +8,19 @@ export function Education() {
         <div className="flex flex-col items-center text-center mb-16 fade-in-up">
           <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5">Education</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl gradient-text">Academic Background</h2>
-          <p className="mt-4 text-muted-foreground max-w-[700px]">
+          <p className="mt-4 text-muted-foreground max-w-175">
             Where I&apos;m building my foundation in Computer Science
           </p>
         </div>
 
         <Card className="max-w-3xl mx-auto border border-primary/10 bg-background/50 backdrop-blur-xl shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 neon-border neon-glow-hover overflow-hidden relative group fade-in-scale">
           {/* Corner accents */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/5 to-transparent pointer-events-none group-hover:from-primary/10 transition-all duration-500" />
-          <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-secondary/5 to-transparent pointer-events-none group-hover:from-secondary/10 transition-all duration-500" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-primary/5 to-transparent pointer-events-none group-hover:from-primary/10 transition-all duration-500" />
+          <div className="absolute bottom-0 left-0 w-32 h-32 bg-linear-to-tr from-secondary/5 to-transparent pointer-events-none group-hover:from-secondary/10 transition-all duration-500" />
 
           <CardContent className="p-8 md:p-12 relative z-10">
             <div className="flex flex-col md:flex-row gap-8 items-start">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 text-4xl border border-primary/10 group-hover:scale-105 transition-transform duration-300">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primary/20 to-secondary/20 text-4xl border border-primary/10 group-hover:scale-105 transition-transform duration-300">
                 🎓
               </div>
               <div className="space-y-4">

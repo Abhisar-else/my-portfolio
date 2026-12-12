@@ -44,13 +44,13 @@ export function Skills() {
   return (
     <section id="skills" className="py-24 bg-muted/30 relative">
       {/* Section glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-125 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
 
       <div className="container">
         <div className="flex flex-col items-center text-center mb-16 fade-in-up">
           <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5">Tech Stack</Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl gradient-text">Skills & Technologies</h2>
-          <p className="mt-4 text-muted-foreground max-w-[700px]">
+          <p className="mt-4 text-muted-foreground max-w-175">
             Technologies I&apos;ve been working with and continuously learning
           </p>
         </div>
@@ -63,7 +63,7 @@ export function Skills() {
             >
               <CardHeader className="pb-3">
                 <div className="flex items-center gap-3 mb-1">
-                  <div className={`text-3xl p-2 rounded-xl bg-gradient-to-br ${group.accent} bg-clip-padding`}>
+                  <div className={`text-3xl p-2 rounded-xl bg-linear-to-br ${group.accent} bg-clip-padding`}>
                     {group.icon}
                   </div>
                   <CardTitle className="text-xl font-bold tracking-tight">{group.title}</CardTitle>

@@ -21,7 +21,7 @@ export function Hero() {
   return (
     <section id="hero" className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-32 md:py-48">
       {/* Decorative radial glow behind hero */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-primary/5 blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-150 w-150 rounded-full bg-primary/5 blur-[150px] pointer-events-none" />
 
       <div className="container relative z-10 flex flex-col items-center gap-12 text-center lg:flex-row lg:text-left">
         <div className="flex-1 space-y-6 fade-in-up">
@@ -40,10 +40,10 @@ export function Hero() {
 
           <p className="text-xl font-medium text-muted-foreground sm:text-2xl">
             <span className="text-foreground">{typedText}</span>
-            <span className="ml-1 inline-block h-7 w-[3px] animate-pulse bg-primary rounded-full align-middle"></span>
+            <span className="ml-1 inline-block h-7 w-0.75 animate-pulse bg-primary rounded-full align-middle"></span>
           </p>
 
-          <p className="max-w-[600px] text-lg text-muted-foreground lg:mx-0 mx-auto leading-relaxed">
+          <p className="max-w-150 text-lg text-muted-foreground lg:mx-0 mx-auto leading-relaxed">
             Aspiring <strong className="text-foreground">Data Scientist</strong> and{" "}
             <strong className="text-foreground">BTech CSIT</strong> student at
             Symbiosis University, with a strong background as a{" "}
@@ -83,7 +83,7 @@ export function Hero() {
             <div className="absolute inset-0 shimmer pointer-events-none" />
             <CardContent className="p-8 relative z-10">
               <div className="flex items-center gap-4 mb-8">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary text-2xl font-bold text-primary-foreground shadow-lg neon-glow">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-secondary text-2xl font-bold text-primary-foreground shadow-lg neon-glow">
                   AS
                 </div>
                 <div>
