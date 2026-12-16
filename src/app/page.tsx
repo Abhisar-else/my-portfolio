@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import {
   Menu,
   X,
@@ -60,9 +60,45 @@ const TYPED_ROLES = [
   "MERN Stack Engineer",
 ];
 
-const PROJECT_TECH_STACK = Array.from(
-  new Set(projects.flatMap((project) => project.tech))
-);
+// The 12 core technologies shown in Skills. Each one must also appear in a
+// project's `tech` list in src/data/projects.ts. Swap entries freely.
+const CORE_TECH = [
+  "Python",
+  "PyTorch",
+  "scikit-learn",
+  "Pandas",
+  "RAG",
+  "Gemini AI",
+  "Streamlit",
+  "FastAPI",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Flutter",
+];
+
+const ABOUT_FOCUS = [
+  {
+    title: "Machine Learning & Data Science",
+    text: "I work with Python, NumPy, Pandas, scikit-learn, XGBoost, CatBoost and Streamlit. My knowledge includes data preprocessing, exploratory data analysis, feature engineering, supervised and unsupervised learning, model development and evaluation.",
+  },
+  {
+    title: "Deep Learning & Artificial Intelligence",
+    text: "I have hands-on learning experience with neural networks, Convolutional Neural Networks (CNNs), PyTorch, activation functions, backpropagation and regularization. I am continuously strengthening my understanding of deep learning architectures and model development.",
+  },
+  {
+    title: "Generative AI & LLMs",
+    text: "I am exploring Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), embeddings, vector databases and LLMOps. I have worked with Amazon Bedrock, including knowledge bases and guardrails, alongside Google Gemini and locally hosted models using Ollama. I am also exploring AI agents and the Model Context Protocol (MCP).",
+  },
+  {
+    title: "Software Engineering & Development",
+    text: "My development experience includes Python, JavaScript, TypeScript, C#, C++ and SQL. I work with Flutter, Node.js, Express.js and .NET 8, with familiarity in REST API development, JWT authentication and application architecture. I also use MySQL, SQLite, Firebase, Git and GitHub, alongside Agile and Scrum practices.",
+  },
+  {
+    title: "Cloud & Emerging Technologies",
+    text: "I have explored AWS services, Amazon Bedrock, cloud-based application deployment and data platforms. I am interested in understanding how cloud infrastructure and modern AI technologies can support scalable software solutions.",
+  },
+];
 
 const EXPERIENCE = [
   {
@@ -528,29 +564,49 @@ function About() {
         <div className="max-w-3xl">
           <Reveal className="max-w-2xl space-y-5 text-[15px] leading-relaxed text-(--paper-dim) sm:text-base">
             <p>
-              I&apos;m a Computer Science &amp; Information Technology
-              student, currently in my 5th semester at{" "}
+              I am an aspiring{" "}
+              <span className="text-(--paper)">AI/ML Engineer</span> and BTech
+              Computer Science and Information Technology (CSIT) student at{" "}
               <span className="text-(--paper)">
                 Symbiosis University of Applied Sciences
               </span>
-              , Indore, holding an 8 CGPA/SGPA average.
+              , Indore, passionate about building intelligent, data-driven and
+              reliable software solutions.
             </p>
             <p>
-              My focus sits at the intersection of full-stack web
-              architecture and mobile frameworks — I&apos;ve shipped
-              MERN-stack applications, built offline-first Flutter apps, and
-              dug into the interactive system logic that holds both
-              together. I balance building practical, working software with
-              a continuous drive to learn the layer underneath it.
+              My interests lie at the intersection of Artificial Intelligence,
+              Machine Learning, Deep Learning, Generative AI and Software
+              Engineering. I aim to combine strong technical fundamentals with
+              practical development to turn ideas into meaningful
+              applications.
+            </p>
+          </Reveal>
+
+          <div className="mt-12 space-y-8 border-l border-(--paper)/10 pl-6">
+            {ABOUT_FOCUS.map((item) => (
+<Reveal key={item.title}>
+                <h3 className="font-display text-lg font-semibold text-(--paper)">
+                  {item.title}
+                </h3>
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-(--paper-dim) sm:text-base">
+                  {item.text}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-12 max-w-2xl space-y-5 text-[15px] leading-relaxed text-(--paper-dim) sm:text-base">
+            <p>
+              I believe in continuous learning, practical experimentation and
+              building a strong understanding of the technologies I work with.
+              I value problem-solving, collaboration, clear communication and
+              writing maintainable software.
             </p>
             <p>
-              Outside coursework, I&apos;m an active{" "}
-              <span className="text-(--paper)">IEEE student member</span>
-              , competed in{" "}
-              <span className="text-(--paper)">
-                Smart India Hackathon 2025
-              </span>
-              , and interned as a MERN Stack Developer at UptoSkills.
+              My professional interests are focused on AI/ML Engineering, Data
+              Science, Generative AI and Software Engineering, where I can
+              contribute to meaningful technical challenges while continuing to
+              grow as an engineer.
             </p>
 
             <div className="mt-8! flex flex-wrap gap-3">
@@ -598,11 +654,11 @@ function Skills() {
             <CardHeader>
               <CardTitle>Technologies across my projects</CardTitle>
               <CardDescription>
-                Stacks and tools used across {projects.length} projects.
+                The core stack, used across {projects.length} projects.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
-              {PROJECT_TECH_STACK.map((technology) => (
+              {CORE_TECH.map((technology) => (
                 <Badge key={technology} variant="outline">
                   {technology}
                 </Badge>
@@ -776,11 +832,46 @@ function Projects() {
 /* Contact                                                             */
 /* ------------------------------------------------------------------ */
 
+// Contact form delivery: create a free form at formspree.io, then set
+// NEXT_PUBLIC_FORMSPREE_ID (the part after /f/ in the form URL) in Vercel
+// and in .env.local.
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+const FORM_ENDPOINT = FORMSPREE_ID
+  ? `https://formspree.io/f/${FORMSPREE_ID}`
+  : null;
+
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    if (!FORM_ENDPOINT) {
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (res.ok) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
 
   return (
-    <section
+<section
       id="contact"
       className="border-t border-(--paper)/6 px-6 py-24"
     >
@@ -819,12 +910,14 @@ function Contact() {
 
           <Reveal delay={120}>
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
+              onSubmit={handleSubmit}
               className="space-y-4 rounded-2xl border border-(--paper)/10 p-6"
             >
+              <input
+                type="hidden"
+                name="_subject"
+                value="New message from your portfolio"
+              />
               <div>
                 <label
                   htmlFor="name"
@@ -834,6 +927,7 @@ function Contact() {
                 </label>
                 <input
                   id="name"
+                  name="name"
                   required
                   className="w-full rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember) focus-visible:ring-2 focus-visible:ring-(--ember)/50"
                   placeholder="Your name"
@@ -848,6 +942,7 @@ function Contact() {
                 </label>
                 <input
                   id="email"
+                  name="email"
                   type="email"
                   required
                   className="w-full rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember) focus-visible:ring-2 focus-visible:ring-(--ember)/50"
@@ -863,6 +958,7 @@ function Contact() {
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={4}
                   className="w-full resize-none rounded-lg border border-(--paper)/15 bg-transparent px-3.5 py-2.5 text-sm text-(--paper) outline-none transition-colors focus:border-(--ember) focus-visible:ring-2 focus-visible:ring-(--ember)/50"
@@ -871,16 +967,39 @@ function Contact() {
               </div>
               <button
                 type="submit"
+                disabled={status === "sending"}
                 className={cn(buttonVariants({ variant: "default" }), "w-full")}
               >
-                {sent ? "Message noted — thank you!" : "Send Message"}
-                {!sent && <Send className="h-4 w-4" />}
+                {status === "sending"
+                  ? "Sending…"
+                  : status === "sent"
+                    ? "Message sent — thank you!"
+                    : "Send Message"}
+                {(status === "idle" || status === "error") && (
+                  <Send className="h-4 w-4" />
+                )}
               </button>
-              {sent && (
-                <p className="font-code text-xs text-(--paper-dim)">
-                  This form is a placeholder — wire it to an email service
-                  (Formspree, Resend) or an API route to actually receive
-                  submissions.
+              {status === "sent" && (
+                <p
+                  role="status"
+                  className="font-code text-xs text-(--paper-dim)"
+                >
+                  Got it — I&apos;ll reply to your email soon.
+                </p>
+              )}
+              {status === "error" && (
+                <p
+                  role="alert"
+                  className="font-code text-xs text-(--paper-dim)"
+                >
+                  Couldn&apos;t send that. Email me directly at{" "}
+                  <a
+                    href="mailto:abhisarsharma2006@gmail.com"
+                    className="text-(--paper) underline underline-offset-2"
+                  >
+                    abhisarsharma2006@gmail.com
+                  </a>
+                  .
                 </p>
               )}
             </form>
